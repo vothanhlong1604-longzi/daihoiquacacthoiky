@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chuyên trang E-Magazine đặc biệt giới thiệu lịch sử, bối cảnh, quyết sách cốt lõi của Đảng Cộng sản Việt Nam qua 13 kỳ Đại hội lịch sử.">
+    <meta name="keywords" content="Đảng Cộng sản Việt Nam, Đại hội Đảng, Lịch sử Đảng, E-Magazine, 13 kỳ Đại hội">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Đảng Cộng sản Việt Nam qua các kỳ Đại hội | E-Magazine Đặc biệt">
+    <meta property="og:description" content="Hành trình lịch sử, quyết sách chiến lược và những cột mốc vĩ đại của Đảng Cộng sản Việt Nam qua 13 kỳ Đại hội.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80">
+    
+    <title>Đảng Cộng sản Việt Nam qua các kỳ Đại hội | Trang chuyên đề E-Magazine</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="./style.css?v=12">
+</head>
+<body class="dark-theme"> <!-- Default to dark mode for premium look -->
+    
+    <!-- Hidden YouTube Player Container -->
+    <div id="yt-player-container" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;z-index:-1;" aria-hidden="true">
+        <div id="yt-player"></div>
+    </div>
+
+    <!-- Floating Utility Buttons -->
+    <div class="floating-controls">
+        <!-- Audio Button -->
+        <button id="audio-toggle" class="control-btn" title="Bật/Tắt nhạc nền" aria-label="Bật/Tắt nhạc nền">
+            <span class="audio-waves">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+            </span>
+            <span class="btn-text">Âm nhạc</span>
+        </button>
+        
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="control-btn" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển chế độ Sáng/Tối">
+            <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="btn-text">Giao diện</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Hero Section / Cover Page -->
+        <header class="hero-section" id="hero-banner">
+            <!-- Lớp Nền: Cờ Đảng và Cờ Tổ quốc -->
+            <div class="hero-parallax-bg">
+                <img src="https://i.ytimg.com/vi/giuJIjIfoZQ/maxresdefault.jpg" alt="Cờ Đảng và Cờ Tổ quốc" class="hero-flags">
+            </div>
+            
+            <!-- Lớp Dock Chân dung (Concept 2) -->
+            <div class="hero-dock-layout">
+                <div class="hero-background-overlay"></div>
+                <div class="hero-content">
+                    <div class="emagazine-badge">Chuyên trang Đặc biệt • Lịch sử Đảng</div>
+                    <h1 class="hero-main-title">
+                        <span class="highlight-gold">ĐẢNG CỘNG SẢN VIỆT NAM</span>
+                        <span class="sub-title">HÀNH TRÌNH LỊCH SỬ QUA CÁC KỲ ĐẠI HỘI</span>
+                    </h1>
+                    <p class="hero-description">
+                        Từ Bến cảng Nhà Rồng đến những mốc son chói lọi của lịch sử dân tộc. Hãy cùng nhìn lại chặng đường vẻ vang, bối cảnh thời đại, những con số thống kê ấn tượng và quyết sách chiến lược đúc kết từ 14 kỳ Đại hội Đảng Cộng sản Việt Nam - bệ phóng đưa đất nước vững bước tiến vào kỷ nguyên vươn mình của dân tộc.
+                    </p>
+                    <div class="scroll-indicator" onclick="document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth' })">
+                        <span class="mouse-icon"><span class="wheel"></span></span>
+                        <span class="scroll-text">Cuộn xuống khám phá</span>
+                    </div>
+                </div>
+                
+                <div class="hero-leader-dock">
+                    <div class="dock-item">
+                        <img src="https://bizweb.dktcdn.net/100/500/453/files/le-hong-phong-06.jpg?v=1699082802483" alt="Tổng Bí thư Lê Hồng Phong">
+                        <div class="dock-tooltip">TBT Lê Hồng Phong</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFtPjTtk0AZp4sxFYYS-UxsDRQnxQ65I2Fhw&s" alt="Tổng Bí thư Trường Chinh">
+                        <div class="dock-tooltip">TBT Trường Chinh</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://redsvn.net/wp-content/uploads/2019/03/Le-Duan.jpg" alt="Tổng Bí thư Lê Duẩn">
+                        <div class="dock-tooltip">TBT Lê Duẩn</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://thethaovanhoa.mediacdn.vn/372676912336973824/2025/6/30/vnapotal110namngaysinhtongbithunguyenvanlinh171915172025nhalanhdaotantrungvoinuoctanhieuvoidan8115229-1751273559704881101408.jpg" alt="Tổng Bí thư Nguyễn Văn Linh">
+                        <div class="dock-tooltip">TBT Nguyễn Văn Linh</div>
+                    </div>
+                    <div class="dock-item dock-item-large">
+                        <img src="https://thanhnien.mediacdn.vn/uploaded/congthang/2020_05_06/23_KEQV.jpg?width=500" alt="Chủ tịch Hồ Chí Minh">
+                        <div class="dock-tooltip">Chủ tịch Hồ Chí Minh</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://bcp.cdnchinhphu.vn/zoom/600_315/Uploaded/nguyenxuanhong/2018_10_03/TBTDoMuoi1.jpg" alt="Tổng Bí thư Đỗ Mười">
+                        <div class="dock-tooltip">TBT Đỗ Mười</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Nong_Duc_Manh_2010.jpg" alt="Tổng Bí thư Nông Đức Mạnh">
+                        <div class="dock-tooltip">TBT Nông Đức Mạnh</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://suckhoedoisong.qltns.mediacdn.vn/thumb_w/1200/324455921873985536/2024/7/19/tbt-nguyen-phu-trong-tu-tran-197-1721405928241610279491-0-0-1034-1654-crop-1721405963031632956306.png" alt="Tổng Bí thư Nguyễn Phú Trọng">
+                        <div class="dock-tooltip">TBT Nguyễn Phú Trọng</div>
+                    </div>
+                    <div class="dock-item">
+                        <img src="https://images2.thanhnien.vn/528068263637045248/2026/4/7/tong-bi-thu-1775523886663151127509.jpg" alt="Tổng Bí thư Tô Lâm">
+                        <div class="dock-tooltip">TBT Tô Lâm</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Timeline Grid Section -->
+        <section class="timeline-section" id="timeline-section">
+            <div class="section-header reveal-on-scroll">
+                <h2 class="section-title">HÀNH TRÌNH 14 KỲ ĐẠI HỘI LỊCH SỬ</h2>
+                <div class="divider-gold"></div>
+                <p class="section-subtitle">Bấm vào từng kỳ Đại hội để khám phá chi tiết bối cảnh, quyết sách cốt lõi và số liệu chi tiết</p>
+            </div>
+            
+            <div class="congress-grid" id="congress-grid">
+                <!-- Javascript will render congress cards here -->
+            </div>
+        </section>
+
+        <!-- Interactive Data Insights Section -->
+        <section class="insights-section" id="insights-section">
+            <div class="section-header reveal-on-scroll">
+                <h2 class="section-title">SỐ LIỆU PHÁT TRIỂN QUA CÁC KỲ ĐẠI HỘI</h2>
+                <div class="divider-gold"></div>
+                <p class="section-subtitle">Biểu đồ thể hiện sự phát triển vượt bậc về số lượng Đảng viên và quy mô đại biểu tham dự các kỳ Đại hội</p>
+            </div>
+
+            <div class="insights-layout">
+                <!-- Dynamic SVG Chart Container -->
+                <div class="chart-wrapper reveal-on-scroll reveal-stagger-1">
+                    <div class="chart-tabs">
+                        <button id="tab-members" class="chart-tab active" onclick="switchChart('members')">Tổng số Đảng viên</button>
+                        <button id="tab-delegates" class="chart-tab" onclick="switchChart('delegates')">Số lượng Đại biểu</button>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-svg-box">
+                            <!-- SVG will be dynamically generated here -->
+                        </div>
+                        <div class="chart-tooltip" id="chart-tooltip"></div>
+                    </div>
+                </div>
+
+                <div class="chart-analysis-card reveal-on-scroll reveal-stagger-2">
+                    <h3>Ghi nhận sự phát triển</h3>
+                    <p id="chart-analysis-text">
+                        Từ con số khoảng 600 đảng viên buổi sơ khai vào năm 1935 khi Đại hội I được tổ chức bí mật tại Ma Cao, dưới sự dẫn dắt tài tình của Đảng, hệ thống tổ chức đã không ngừng lớn mạnh. Đến Đại hội XIII (2021), toàn quốc đã có hơn 5,1 triệu đảng viên, khẳng định niềm tin tuyệt đối của quần chúng nhân dân vào sứ mệnh lịch sử vẻ vang của Đảng.
+                    </p>
+                    <div class="quick-facts">
+                        <div class="fact-item">
+                            <span class="fact-number" id="fact-growth">8.500x</span>
+                            <span class="fact-label">Tăng trưởng số lượng Đảng viên</span>
+                        </div>
+                        <div class="fact-item">
+                            <span class="fact-number" id="fact-delegates-max">1.587</span>
+                            <span class="fact-label">Đại biểu đông nhất (Đại hội XIII)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Footer -->
+        <footer class="main-footer">
+            <div class="footer-logo">
+                <span class="gold-star">★</span> ĐẢNG CỘNG SẢN VIỆT NAM
+            </div>
+            <p class="footer-credit">Trang thông tin Infographic được thiết kế với phong cách báo chí cao cấp, tương tác trực quan sinh động.</p>
+            <p class="copyright">© 2026 Bản quyền thuộc về Khoa LLCT&KHXHNV, T05.</p>
+        </footer>
+
+    </div>
+
+    <!-- Congress Detail Fullscreen Overlay -->
+    <div class="detail-overlay" id="detail-overlay">
+        <div class="detail-overlay-backdrop" id="detail-overlay-close-backdrop"></div>
+        <div class="detail-container">
+            <div class="detail-scroll-progress" id="detail-scroll-progress"></div>
+            <!-- Header buttons -->
+            <button class="close-overlay-btn" id="close-overlay-btn" title="Quay lại trang chủ" aria-label="Quay lại trang chủ">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Scrollable content area -->
+            <div class="detail-content-scroll">
+                
+                <!-- Main Header of Detail -->
+                <div class="detail-hero">
+                    <div class="detail-hero-img-container">
+                        <img id="detail-hero-img" src="" alt="Hình ảnh Đại hội">
+                        <div class="detail-hero-overlay"></div>
+                    </div>
+                    <div class="detail-hero-text">
+                        <span class="detail-roman" id="detail-roman">I</span>
+                        <h2 class="detail-title" id="detail-title">Đại hội lần thứ I</h2>
+                        <p class="detail-subtitle" id="detail-subtitle">Tháng 3/1935 • Ma Cao, Trung Quốc</p>
+                    </div>
+                </div>
+
+                <!-- Editorial Asymmetric Layout Grid -->
+                <div class="detail-grid">
+                    
+                    <!-- Left Column: Identity Info Card -->
+                    <div class="detail-sidebar">
+                        <div class="identity-card">
+                            <div class="card-header">
+                                <span class="gold-star">★</span> THẺ THÔNG SỐ ĐẠI HỘI
+                            </div>
+                            <ul class="identity-list">
+                                <li>
+                                    <span class="list-label">
+                                        <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                        Thời gian:
+                                    </span>
+                                    <span class="list-value" id="info-year">-</span>
+                                </li>
+                                <li>
+                                    <span class="list-label">
+                                        <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                        Địa điểm:
+                                    </span>
+                                    <span class="list-value" id="info-location">-</span>
+                                </li>
+                                <li>
+                                    <span class="list-label">
+                                        <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                        Số lượng đại biểu:
+                                    </span>
+                                    <span class="list-value" id="info-delegates">-</span>
+                                </li>
+                                <li>
+                                    <span class="list-label">
+                                        <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                        Tổng số đảng viên:
+                                    </span>
+                                    <span class="list-value" id="info-members">-</span>
+                                </li>
+                                <li>
+                                    <span class="list-label">
+                                        <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        Lãnh đạo cao nhất:
+                                    </span>
+                                    <span class="list-value highlight-gold" id="info-leader">-</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: In-depth Articles -->
+                    <div class="detail-main-text">
+                        <!-- Historical Context -->
+                        <div class="content-block">
+                            <h3 class="block-title">BỐI CẢNH LỊCH SỬ</h3>
+                            <p class="block-paragraph" id="detail-context">-</p>
+                        </div>
+
+                        <!-- Main Goals -->
+                        <div class="content-block">
+                            <h3 class="block-title">MỤC TIÊU HÀNH ĐỘNG</h3>
+                            <p class="block-paragraph" id="detail-goals">-</p>
+                        </div>
+
+                        <!-- Core Decisions / Resolutions -->
+                        <div class="content-block core-issues-container">
+                            <h3 class="block-title font-serif gold-header">QUYẾT SÁCH & Ý NGHĨA CỐT LÕI</h3>
+                            <ul class="core-issues-list" id="detail-core-issues">
+                                <!-- Dynamic items here -->
+                            </ul>
+                        </div>
+
+                        <!-- Historical Photo Exhibit Gallery -->
+                        <div class="content-block gallery-block" id="detail-gallery-container">
+                            <h3 class="block-title font-serif gold-header">TƯ LIỆU HÌNH ẢNH NỔI BẬT</h3>
+                            <div class="magazine-gallery-grid" id="detail-gallery">
+                                <!-- Dynamic polaroid cards here -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Floating Navigation Bottom Bar -->
+            <div class="detail-navigation">
+                <button class="nav-arrow-btn" id="nav-btn-prev">
+                    <span class="arrow-icon">←</span>
+                    <span class="nav-btn-text">
+                        <span class="nav-dir">ĐẠI HỘI TRƯỚC</span>
+                        <span class="nav-target-name" id="nav-prev-name">Đại hội XIII</span>
+                    </span>
+                </button>
+                
+                <button class="nav-home-btn" id="nav-btn-home">
+                    Quay lại lưới tổng quan
+                </button>
+
+                <button class="nav-arrow-btn" id="nav-btn-next">
+                    <span class="nav-btn-text">
+                        <span class="nav-dir">ĐẠI HỘI TIẾP</span>
+                        <span class="nav-target-name" id="nav-next-name">Đại hội II</span>
+                    </span>
+                    <span class="arrow-icon">→</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    
+    <!-- Script Files -->
+    <script src="./data.js?v=33"></script>
+    <script src="./app.js?v=8"></script>
+</body>
+</html>

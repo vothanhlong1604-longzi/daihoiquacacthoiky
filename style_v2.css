@@ -1,0 +1,3764 @@
+/* 
+   --------------------------------------------------
+   E-MAGAZINE STYLE SYSTEM
+   Theme: Lịch sử Đảng Cộng sản Việt Nam
+   Aesthetics: Rich Premium, Glassmorphism, Editorial Grid
+   --------------------------------------------------
+*/
+
+/* 1. DESIGN TOKENS & SYSTEM */
+:root {
+    /* Fonts */
+    --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: 'Playfair Display', 'Lora', Georgia, serif;
+    
+    /* Layout */
+    --max-width: 1440px;
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    /* Shared Apple Aesthetics */
+    --gold-glow: 0 0 30px rgba(212, 175, 55, 0.15);
+    --gold-glow-hover: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+/* DARK MODE VARIABLE DEFINITIONS (JET BLACK & TITANIUM) */
+body.dark-theme {
+    --bg-primary: #000000;      /* Pure OLED Jet Black */
+    --bg-secondary: #0a0a0c;    /* Deep space grey */
+    --text-primary: #ffffff;    /* Pure white, high contrast */
+    --text-secondary: #a1a1a6;  /* Apple metallic grey */
+    --accent-color: #e5c07b;    /* Polished Titanium Gold */
+    --accent-color-rgb: 229, 192, 123;
+    --card-bg: rgba(30, 30, 32, 0.6); /* Translucent glass */
+    --card-hover-bg: rgba(45, 45, 48, 0.85);
+    --border-color: rgba(255, 255, 255, 0.08); /* Extremely subtle glossy border */
+    --border-color-hover: rgba(229, 192, 123, 0.5); /* Titanium reflection */
+    --shadow-color: rgba(0, 0, 0, 0.8);
+    --flag-red: #ff3b30;        /* Apple vibrant red */
+    --flag-red-rgb: 255, 59, 48;
+    
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --sidebar-bg: rgba(18, 18, 18, 0.7);
+    --nav-bar-bg: rgba(10, 10, 12, 0.85);
+}
+
+/* LIGHT MODE VARIABLE DEFINITIONS (SILVER ALUMINUM & GLOSSY TITANIUM) */
+body.light-theme {
+    --bg-primary: #f5f5f7;      /* Apple standard light background */
+    --bg-secondary: #ffffff;    /* Pure white */
+    --text-primary: #1d1d1f;    /* High contrast dark grey/black */
+    --text-secondary: #86868b;  /* Sleek mid-grey */
+    --accent-color: #b38526;    /* Darker Titanium Gold for contrast */
+    --accent-color-rgb: 179, 133, 38;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-hover-bg: rgba(255, 255, 255, 1);
+    --border-color: rgba(0, 0, 0, 0.05);
+    --border-color-hover: rgba(179, 133, 38, 0.4);
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --flag-red: #d70015;
+    --flag-red-rgb: 215, 0, 21;
+    
+    --overlay-bg: rgba(245, 245, 247, 0.95);
+    --sidebar-bg: rgba(255, 255, 255, 0.85);
+    --nav-bar-bg: rgba(245, 245, 247, 0.9);
+}
+
+/* 2. BASE RESET & INITIALIZATION */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--flag-red);
+}
+
+/* Shared Utilities */
+.highlight-gold {
+    color: var(--accent-color);
+    text-shadow: var(--gold-glow);
+}
+
+.divider-gold {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-color), var(--flag-red));
+    margin: 20px auto;
+    border-radius: 2px;
+}
+
+/* 3. FLOATING UTILITY CONTROLS */
+.floating-controls {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.control-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px var(--shadow-color);
+    transition: var(--transition-smooth);
+}
+
+.control-btn:hover {
+    border-color: var(--border-color-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--gold-glow);
+}
+
+.control-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Toggle Sun/Moon icons depending on active theme */
+body.dark-theme .theme-icon-sun { display: none; }
+body.dark-theme .theme-icon-moon { display: block; color: var(--accent-color); }
+body.light-theme .theme-icon-sun { display: block; color: var(--accent-color); }
+body.light-theme .theme-icon-moon { display: none; }
+
+/* Audio Wave Animation */
+.audio-waves {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 15px;
+    height: 15px;
+}
+
+.wave-bar {
+    width: 2px;
+    background-color: var(--text-primary);
+    border-radius: 1px;
+    height: 3px;
+    transition: height 0.3s ease;
+}
+
+#audio-toggle.playing .wave-bar {
+    background-color: var(--accent-color);
+    animation: bounce-waves 0.8s ease-in-out infinite alternate;
+}
+
+#audio-toggle.playing .wave-bar:nth-child(1) { animation-delay: 0.1s; }
+#audio-toggle.playing .wave-bar:nth-child(2) { animation-delay: 0.3s; }
+#audio-toggle.playing .wave-bar:nth-child(3) { animation-delay: 0.5s; }
+#audio-toggle.playing .wave-bar:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes bounce-waves {
+    0% { height: 3px; }
+    100% { height: 15px; }
+}
+
+/* 4. HERO BANNER SECTION */
+.hero-section {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 30% 50%, rgba(130, 15, 15, 0.45) 0%, rgba(15, 4, 4, 1) 85%);
+    transition: background 0.4s ease;
+}
+
+body.light-theme .hero-section {
+    background: radial-gradient(circle at 30% 50%, rgba(240, 200, 200, 0.35) 0%, rgba(253, 250, 245, 1) 85%);
+}
+
+/* Multi-layer Hero Graphics */
+.hero-parallax-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.35;
+}
+.hero-flags {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    mix-blend-mode: luminosity;
+    filter: blur(1px);
+}
+body.light-theme .hero-parallax-bg {
+    opacity: 0.15;
+}
+
+/* Hero Dock Layout (Concept 2) */
+.hero-dock-layout {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 120px;
+    padding-bottom: 50px;
+}
+
+.hero-leader-dock {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: 40px;
+    padding: 15px 25px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fade-in-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    position: relative;
+    z-index: 4;
+}
+
+body.light-theme .hero-leader-dock {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.dock-item {
+    position: relative;
+    width: 110px;
+    height: 150px;
+    border-radius: 18px;
+    overflow: visible;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    transform-origin: bottom center;
+}
+
+.dock-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    filter: grayscale(100%) contrast(1.1) brightness(0.85);
+    transition: all 0.4s ease;
+}
+
+.dock-item-large {
+    width: 150px;
+    height: 200px;
+}
+
+.dock-item-large img {
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 25px rgba(255, 204, 0, 0.3);
+}
+
+.dock-item:hover {
+    transform: scale(1.25);
+    z-index: 10;
+}
+
+.dock-item-large:hover {
+    transform: scale(1.15);
+}
+
+.dock-item:hover img {
+    filter: grayscale(0%) contrast(1) brightness(1);
+    border-color: #fff;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.dock-tooltip {
+    position: absolute;
+    bottom: -45px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    z-index: 20;
+}
+
+.dock-item:hover .dock-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 900px) {
+    .hero-dock-layout {
+        height: auto;
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+    
+    .hero-leader-dock {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        padding: 15px;
+    }
+    
+    .dock-item {
+        width: 80px;
+        height: 110px;
+    }
+    
+    .dock-item-large {
+        width: 110px;
+        height: 150px;
+    }
+}
+
+.hero-background-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(var(--flag-red-rgb), 0.15) 0%, rgba(0,0,0,0) 60%),
+                linear-gradient(to bottom, transparent 80%, var(--bg-primary) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: saturate(180%) blur(40px);
+    -webkit-backdrop-filter: saturate(180%) blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: fade-in-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.light-theme .hero-content {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+.emagazine-badge {
+    background: linear-gradient(90deg, var(--flag-red), #e65c00);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(214, 26, 33, 0.4);
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero-main-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.hero-main-title span:first-child {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4.5vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    font-style: normal;
+    background: linear-gradient(135deg, #ffffff 40%, #ffe680 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+}
+
+body.light-theme .hero-main-title span:first-child {
+    background: linear-gradient(135deg, var(--flag-red) 50%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-main-title .sub-title {
+    font-family: var(--font-serif);
+    font-size: clamp(0.9rem, 1.8vw, 1.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-top: 12px;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #FDE08B 0%, #D4AF37 40%, #B8860B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.6));
+}
+
+.hero-description {
+    font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.scroll-indicator {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.scroll-indicator:hover {
+    color: var(--accent-color);
+}
+
+.mouse-icon {
+    width: 26px;
+    height: 42px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 15px;
+    position: relative;
+}
+
+.mouse-icon .wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll-wheel 1.5s ease-in-out infinite;
+}
+
+.scroll-text {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+@keyframes scroll-wheel {
+    0% { top: 8px; opacity: 1; }
+    100% { top: 22px; opacity: 0; }
+}
+
+/* 5. TIMELINE GRID SECTION */
+.timeline-section {
+    padding: 100px 5vw;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+    animation: fade-in-up 1s ease both;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Ziczac Timeline Layout */
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Trục dọc trung tâm */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--accent-color) 0%, var(--flag-red) 50%, var(--accent-color) 100%);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+/* Các item lẻ nằm bên trái */
+.timeline-item:nth-child(odd) {
+    left: 0;
+}
+
+/* Các item chẵn nằm bên phải */
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+/* Điểm đánh dấu mốc thời gian */
+.timeline-marker {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--bg-primary);
+    border: 4px solid var(--accent-color);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-marker {
+    background: var(--accent-color);
+    box-shadow: 0 0 25px var(--accent-color);
+}
+
+.timeline-item:nth-child(odd) .timeline-marker {
+    right: -12px;
+}
+
+.timeline-item:nth-child(even) .timeline-marker {
+    left: -12px;
+}
+
+/* Mũi tên chỉ hướng */
+.timeline-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border-style: solid;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-arrow {
+    right: -14px;
+    border-width: 15px 0 15px 15px;
+    border-color: transparent transparent transparent rgba(255, 255, 255, 0.08);
+}
+
+.timeline-item:nth-child(even) .timeline-arrow {
+    left: -14px;
+    border-width: 15px 15px 15px 0;
+    border-color: transparent rgba(255, 255, 255, 0.08) transparent transparent;
+}
+
+body.light-theme .timeline-item:nth-child(odd) .timeline-arrow {
+    border-color: transparent transparent transparent rgba(255, 255, 255, 0.85);
+}
+
+body.light-theme .timeline-item:nth-child(even) .timeline-arrow {
+    border-color: transparent rgba(255, 255, 255, 0.85) transparent transparent;
+}
+
+/* Responsive Mobile cho Timeline */
+@media screen and (max-width: 900px) {
+    .timeline-container::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 15px;
+    }
+    
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        left: 0;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-marker,
+    .timeline-item:nth-child(even) .timeline-marker {
+        left: 8px; /* 20px - 12px */
+        right: auto;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-arrow,
+    .timeline-item:nth-child(even) .timeline-arrow {
+        left: -14px;
+        right: auto;
+        border-width: 15px 15px 15px 0;
+        border-color: transparent rgba(255, 255, 255, 0.08) transparent transparent;
+    }
+    
+    body.light-theme .timeline-item:nth-child(odd) .timeline-arrow,
+    body.light-theme .timeline-item:nth-child(even) .timeline-arrow {
+        border-color: transparent rgba(255, 255, 255, 0.85) transparent transparent;
+    }
+}
+
+.congress-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 36px; /* Apple Watch smooth rounded corners */
+    padding: 40px 32px 45px;
+    min-height: 280px;
+    cursor: pointer;
+    overflow: hidden;
+    backdrop-filter: saturate(180%) blur(30px);
+    -webkit-backdrop-filter: saturate(180%) blur(30px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.4s ease, border-color 0.4s ease;
+}
+
+/* Glassy shine reflection inside the card */
+.congress-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    border-radius: 36px 36px 0 0;
+    opacity: 0.5;
+}
+
+.congress-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 36px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.congress-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    background-color: var(--card-hover-bg);
+    border-color: transparent;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), var(--gold-glow-hover);
+}
+
+.congress-card:hover::before {
+    opacity: 1; /* Reveal premium glossy rim */
+}
+
+/* Card Content Elements */
+.card-roman {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    opacity: 0.07;
+    transition: var(--transition-smooth);
+    user-select: none;
+}
+
+.congress-card:hover .card-roman {
+    opacity: 0.18;
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.card-date-tag {
+    display: inline-block;
+    background: rgba(var(--accent-color-rgb), 0.12);
+    border: 1px solid rgba(var(--accent-color-rgb), 0.25);
+    color: var(--accent-color);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+body.light-theme .card-date-tag {
+    background: rgba(var(--accent-color-rgb), 0.18);
+}
+
+.card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-action-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 25px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: var(--transition-smooth);
+}
+
+.congress-card:hover .card-action-link {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 6. INTERACTIVE DATA INSIGHTS SECTION */
+.insights-section {
+    padding: 100px 5vw;
+    background: linear-gradient(to bottom, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    border-top: 1px solid var(--border-color);
+}
+
+.insights-layout {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.chart-wrapper {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    backdrop-filter: blur(15px);
+}
+
+.chart-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.chart-tab {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 8px 18px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: var(--transition-fast);
+}
+
+.chart-tab:hover {
+    color: var(--text-primary);
+}
+
+.chart-tab.active {
+    background: var(--flag-red);
+    color: white;
+    box-shadow: 0 4px 15px rgba(var(--flag-red-rgb), 0.4);
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+}
+
+/* SVG Chart Elements */
+.chart-grid-line {
+    stroke: var(--border-color);
+    stroke-width: 1px;
+    stroke-dasharray: 4, 4;
+}
+
+.chart-axis-line {
+    stroke: var(--text-secondary);
+    stroke-width: 1.5px;
+}
+
+.chart-axis-text {
+    fill: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+}
+
+.chart-line {
+    fill: none;
+    stroke: url(#chart-gradient);
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 5px 10px rgba(var(--accent-color-rgb), 0.3));
+    animation: draw-line 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.chart-area {
+    fill: url(#area-gradient);
+    animation: fade-in 1.5s ease forwards;
+}
+
+.chart-dot {
+    fill: var(--accent-color);
+    stroke: var(--bg-primary);
+    stroke-width: 3px;
+    transition: var(--transition-fast);
+    cursor: pointer;
+}
+
+.chart-dot:hover {
+    r: 9px;
+    fill: var(--text-primary);
+    stroke: var(--flag-red);
+    filter: drop-shadow(0 0 8px rgba(var(--accent-color-rgb), 0.8));
+}
+
+.chart-tooltip {
+    position: absolute;
+    background: rgba(26, 8, 8, 0.95);
+    border: 1px solid var(--accent-color);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.9);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+body.light-theme .chart-tooltip {
+    background: rgba(253, 250, 245, 0.98);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    box-shadow: 0 8px 30px rgba(44, 26, 26, 0.2);
+}
+
+/* Sidebar Text Info */
+.chart-analysis-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    backdrop-filter: blur(15px);
+}
+
+.chart-analysis-card h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.chart-analysis-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.quick-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fact-item {
+    display: flex;
+    flex-direction: column;
+    border-left: 3px solid var(--accent-color);
+    padding-left: 15px;
+}
+
+.fact-number {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    line-height: 1.1;
+    margin-bottom: 4px;
+    text-shadow: var(--gold-glow);
+}
+
+.fact-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 7. FULLSCREEN DETAIL OVERLAY VIEW */
+.detail-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.detail-overlay-backdrop {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(25px);
+    z-index: 1;
+}
+
+.detail-container {
+    position: absolute;
+    top: 3vh; left: 3vw; right: 3vw; bottom: 3vh;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: saturate(180%) blur(40px);
+    -webkit-backdrop-filter: saturate(180%) blur(40px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+    animation: scale-up-glass 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.light-theme .detail-container {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+@keyframes scale-up-glass {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Header Close Button */
+.close-overlay-btn {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: var(--transition-smooth);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.close-overlay-btn:hover {
+    background: var(--flag-red);
+    border-color: var(--flag-red);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.close-overlay-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Scroll Area */
+.detail-content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 120px; /* offset for bottom bar */
+    scroll-behavior: smooth;
+}
+
+.detail-content-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.detail-content-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.detail-content-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+body.light-theme .detail-content-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Detail Hero Section */
+.detail-hero {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    display: flex;
+    align-items: flex-end;
+    padding: 50px;
+    overflow: hidden;
+}
+
+.detail-hero-img-container {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.detail-hero-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4) contrast(1.1);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, var(--bg-primary) 5%, rgba(0,0,0,0.4) 50%, rgba(var(--flag-red-rgb), 0.25) 100%);
+}
+
+.detail-hero-text {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+}
+
+.detail-roman {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 5px;
+    text-shadow: var(--gold-glow);
+}
+
+.detail-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.detail-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Editorial Layout Grid - The Glass Article */
+.detail-grid {
+    display: flex;
+    flex-direction: column;
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 40px;
+    padding: 60px 40px 40px;
+}
+
+/* Info Card as a Bento Header */
+.detail-sidebar {
+    position: relative;
+    width: 100%;
+}
+
+.identity-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+body.light-theme .identity-card {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.identity-card .card-header {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+    text-transform: uppercase;
+}
+body.light-theme .identity-card .card-header {
+    border-color: rgba(0,0,0,0.1);
+}
+
+.identity-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px 20px;
+}
+
+.identity-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.identity-list .list-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+.identity-list .list-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+/* Right Column: Editorial Text Blocks */
+.detail-main-text {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.content-block {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 45px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    animation: fade-in-up 0.8s ease both;
+}
+
+body.light-theme .content-block {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.block-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+body.light-theme .block-title {
+    border-color: rgba(0,0,0,0.1);
+}
+
+.block-paragraph {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    line-height: 1.85;
+    font-weight: 400;
+    text-align: justify;
+}
+
+/* Core Issues / Resolutions Container */
+.core-issues-container {
+    background: linear-gradient(135deg, rgba(var(--flag-red-rgb), 0.15) 0%, rgba(var(--accent-color-rgb), 0.08) 100%);
+    border: 1px solid rgba(var(--accent-color-rgb), 0.3);
+    border-left: 5px solid var(--accent-color);
+    border-radius: 16px 24px 24px 16px;
+    padding: 45px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+body.light-theme .core-issues-container {
+    background: linear-gradient(135deg, rgba(var(--flag-red-rgb), 0.06) 0%, rgba(var(--accent-color-rgb), 0.03) 100%);
+    border-color: var(--accent-color);
+}
+
+.gold-header {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: none;
+    letter-spacing: 1px;
+}
+
+.core-issues-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.core-issues-list li {
+    position: relative;
+    padding-left: 30px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.core-issues-list li::before {
+    content: '★';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    text-shadow: var(--gold-glow);
+}
+
+/* Floating Navigation Bottom Bar */
+.detail-navigation {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 90px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 10;
+}
+body.light-theme .detail-navigation {
+    background: rgba(255, 255, 255, 0.5);
+    border-top-color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-arrow-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+.nav-arrow-btn:hover {
+    color: var(--accent-color);
+}
+
+.nav-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.nav-arrow-btn .arrow-icon {
+    font-size: 1.8rem;
+    font-weight: 300;
+    transition: var(--transition-fast);
+}
+
+.nav-arrow-btn:hover .arrow-icon {
+    transform: scale(1.2);
+}
+
+#nav-btn-prev:hover .arrow-icon { transform: translateX(-4px) scale(1.1); }
+#nav-btn-next:hover .arrow-icon { transform: translateX(4px) scale(1.1); }
+
+.nav-btn-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+#nav-btn-next .nav-btn-text {
+    text-align: right;
+}
+
+.nav-dir {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.nav-target-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.nav-home-btn {
+    background: rgba(var(--accent-color-rgb), 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    padding: 10px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: var(--transition-smooth);
+}
+
+.nav-home-btn:hover {
+    background: var(--accent-color);
+    color: var(--bg-primary);
+    box-shadow: var(--gold-glow);
+}
+
+/* 8. PAGE FOOTER */
+.main-footer {
+    padding: 70px 5vw;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.footer-logo {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.footer-logo .gold-star {
+    color: var(--accent-color);
+    text-shadow: var(--gold-glow);
+}
+
+.footer-credit {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto 20px;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* 9. ANIMATIONS SYSTEM */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+/* 10. RESPONSIVE MEDIA QUERIES */
+
+/* Tablet Viewports */
+@media (max-width: 1024px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 30px 0;
+    }
+    
+    .detail-sidebar {
+        position: relative;
+    }
+    
+    .insights-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    
+    .floating-controls {
+        top: 20px;
+        right: 20px;
+    }
+}
+
+/* Mobile Viewports */
+@media (max-width: 768px) {
+    .floating-controls {
+        bottom: 20px;
+        top: auto;
+        right: 50%;
+        transform: translateX(50%);
+        gap: 10px;
+        width: max-content;
+    }
+    
+    .hero-section {
+        height: 90vh; /* slightly shorter on mobile to account for nav bars */
+        background-attachment: scroll; /* disable fixed attachment on mobile for smoother scrolling */
+        padding: 0 6vw;
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .hero-president-portrait {
+        width: 100%;
+        opacity: 0.12;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
+    }
+    
+    .hero-lotus-overlay {
+        width: 250px;
+        height: 250px;
+        bottom: 20px;
+        right: 50%;
+        transform: translateX(50%);
+        opacity: 0.08;
+    }
+    
+    .hero-main-title .sub-title {
+        letter-spacing: 2px;
+    }
+    
+    .timeline-section {
+        padding: 60px 4vw;
+    }
+    
+    .congress-card {
+        padding: 30px 24px;
+    }
+    
+    .detail-hero {
+        height: 260px;
+        padding: 30px;
+    }
+    
+    .close-overlay-btn {
+        top: 15px;
+        right: 15px;
+        width: 38px;
+        height: 38px;
+    }
+    
+    .detail-navigation {
+        padding: 0 15px;
+        height: 80px;
+    }
+    
+    .nav-target-name {
+        display: none; /* hide target names to prevent overflow */
+    }
+    
+    .nav-arrow-btn .arrow-icon {
+        font-size: 1.4rem;
+    }
+    
+    .nav-home-btn {
+        padding: 8px 16px;
+        font-size: 0.75rem;
+    }
+    
+    .chart-wrapper {
+        padding: 20px;
+    }
+    
+    .chart-container {
+        height: 280px;
+    }
+    
+    .chart-tab {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+/* 11. E-MAGAZINE RESOLUTION GRID STYLE FOR CONGRESS I */
+.resolutions-magazine-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 20px;
+    animation: fade-in-up 0.8s ease both;
+}
+
+.resolution-magazine-card {
+    display: flex;
+    gap: 25px;
+    background: linear-gradient(135deg, rgba(var(--flag-red-rgb), 0.08) 0%, rgba(var(--accent-color-rgb), 0.03) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    align-items: center;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    transition: var(--transition-smooth);
+}
+
+body.light-theme .resolution-magazine-card {
+    background: linear-gradient(135deg, rgba(var(--flag-red-rgb), 0.03) 0%, rgba(var(--accent-color-rgb), 0.02) 100%);
+}
+
+.resolution-magazine-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-color-hover);
+    box-shadow: 0 10px 30px var(--shadow-color), var(--gold-glow);
+}
+
+.resolution-card-img-wrapper {
+    flex-shrink: 0;
+    width: 130px;
+    height: 170px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2.5px solid var(--accent-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: var(--transition-smooth);
+}
+
+.resolution-magazine-card:hover .resolution-card-img-wrapper {
+    transform: scale(1.03);
+    border-color: #fff;
+    box-shadow: var(--gold-glow-hover);
+}
+
+.resolution-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1) brightness(0.9);
+    mix-blend-mode: luminosity;
+    transition: var(--transition-smooth);
+}
+
+.resolution-magazine-card:hover .resolution-card-img-wrapper img {
+    filter: grayscale(0%) contrast(1.0) brightness(1.0);
+    mix-blend-mode: normal;
+}
+
+.resolution-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.resolution-card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+}
+
+.resolution-card-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.resolution-card-caption {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    opacity: 0.85;
+    margin-top: 4px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 6px;
+    display: inline-block;
+}
+
+/* ==================================================
+   5. PEDAGOGICAL INFOGRAPHIC SUMMARY SECTION
+   ================================================== */
+.ios-style-infographic {
+    margin-top: 50px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.light-theme .ios-style-infographic {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.infographic-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+body.light-theme .infographic-container {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   TECH DASHBOARD INFOGRAPHIC
+   ========================================================================== */
+.tech-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px 0;
+    width: 100%;
+    position: relative;
+}
+
+/* Background Grid Pattern */
+.tech-dashboard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: 0;
+    border-radius: 16px;
+    pointer-events: none;
+}
+body.light-theme .tech-dashboard::before {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+/* Metrics Zone */
+.tech-metrics-zone {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    z-index: 1;
+}
+
+.tech-widget {
+    background: rgba(15, 20, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.light-theme .tech-widget {
+    background: rgba(240, 245, 250, 0.7);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.tech-widget:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.tech-widget.gold:hover { box-shadow: 0 15px 35px rgba(255, 204, 0, 0.15), inset 0 0 20px rgba(255, 204, 0, 0.05); border-color: rgba(255, 204, 0, 0.4); }
+.tech-widget.red:hover { box-shadow: 0 15px 35px rgba(214, 26, 33, 0.15), inset 0 0 20px rgba(214, 26, 33, 0.05); border-color: rgba(214, 26, 33, 0.4); }
+.tech-widget.blue:hover { box-shadow: 0 15px 35px rgba(10, 132, 255, 0.15), inset 0 0 20px rgba(10, 132, 255, 0.05); border-color: rgba(10, 132, 255, 0.4); }
+
+.tech-widget-icon {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+.tech-widget.gold .tech-widget-icon { color: #ffcc00; }
+.tech-widget.red .tech-widget-icon { color: #ff3b30; }
+.tech-widget.blue .tech-widget-icon { color: #0a84ff; }
+
+.tech-widget-val {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+body.light-theme .tech-widget-val { color: #111; }
+
+.tech-widget-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+body.light-theme .tech-widget-label { color: rgba(0, 0, 0, 0.5); }
+
+/* Progress Bar at bottom of widget */
+.tech-progress-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.in-view .tech-progress-bar { width: 100%; }
+
+.tech-widget.gold .tech-progress-bar { background: #ffcc00; }
+.tech-widget.red .tech-progress-bar { background: #ff3b30; }
+.tech-widget.blue .tech-progress-bar { background: #0a84ff; }
+
+/* Neural Network Mindmap Zone */
+.tech-network-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    z-index: 1;
+    margin-top: 10px;
+}
+
+.tech-core-node {
+    background: linear-gradient(135deg, rgba(214, 26, 33, 0.9) 0%, rgba(214, 26, 33, 0.6) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 12px 25px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(214, 26, 33, 0.4);
+    position: relative;
+    z-index: 2;
+}
+
+.tech-nodes-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    position: relative;
+}
+
+/* Connecting Line */
+.tech-nodes-container::before {
+    content: '';
+    position: absolute;
+    top: -25px; left: 30px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 50%, transparent 50%);
+    background-size: 100% 10px;
+    z-index: 0;
+    animation: dash-flow 20s linear infinite;
+}
+body.light-theme .tech-nodes-container::before {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 50%, transparent 50%);
+    background-size: 100% 10px;
+}
+
+@keyframes dash-flow {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 1000px; }
+}
+
+.tech-node-item {
+    position: relative;
+    padding: 18px 25px 18px 60px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    z-index: 1;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+body.light-theme .tech-node-item {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.tech-node-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+body.light-theme .tech-node-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+.tech-node-dot {
+    position: absolute;
+    top: 50%; left: 26px;
+    transform: translateY(-50%);
+    width: 10px; height: 10px;
+    background: #0a84ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(10, 132, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.tech-node-item:hover .tech-node-dot {
+    background: #ffcc00;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.9);
+    transform: translateY(-50%) scale(1.5);
+}
+
+.tech-node-text {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+@media (max-width: 680px) {
+    .resolution-magazine-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+        padding: 24px 20px;
+    }
+    
+    .resolution-card-img-wrapper {
+        width: 140px;
+        height: 180px;
+    }
+    
+    .resolution-card-text {
+        text-align: center;
+    }
+}
+
+/* 12. PREMIUM E-MAGAZINE GALLERY GRID STYLES */
+.magazine-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+    animation: fade-in-up 0.8s ease both;
+}
+
+.magazine-gallery-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 22px var(--shadow-color);
+    backdrop-filter: blur(15px);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.magazine-gallery-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--border-color-hover);
+    box-shadow: 0 10px 30px var(--shadow-color), var(--gold-glow);
+}
+
+.gallery-card-img-wrapper {
+    width: 100%;
+    height: 195px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.magazine-gallery-card:hover .gallery-card-img-wrapper {
+    border-color: var(--accent-color);
+}
+
+.gallery-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* AI 8K Sharpening & Enhancement Simulation */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    filter: contrast(1.05) saturate(1.1) brightness(1.02);
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.magazine-gallery-card:hover .gallery-card-img-wrapper img {
+    filter: contrast(1.15) saturate(1.25) brightness(1.08);
+    transform: scale(1.04) translateZ(0);
+}
+
+.gallery-card-caption {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: justify;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-color);
+}
+
+/* 13. MULTI-THEME COLOR DEFINITIONS FOR EMAGAZINE ALIGNMENT */
+
+/* Theme Gold (Congress I, XIII) */
+.theme-gold {
+    --accent-color: #ffcc00;
+    --accent-color-rgb: 255, 204, 0;
+    --gold-glow: 0 0 20px rgba(255, 204, 0, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(255, 204, 0, 0.55);
+}
+body.light-theme .theme-gold {
+    --accent-color: #b58c00;
+    --accent-color-rgb: 181, 140, 0;
+}
+
+/* Theme Emerald (Congress II) */
+.theme-emerald {
+    --accent-color: #06d6a0;
+    --accent-color-rgb: 6, 214, 160;
+    --gold-glow: 0 0 20px rgba(6, 214, 160, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(6, 214, 160, 0.55);
+}
+body.light-theme .theme-emerald {
+    --accent-color: #0f9f77;
+    --accent-color-rgb: 15, 159, 119;
+}
+
+/* Theme Blue (Congress III, X) */
+.theme-blue {
+    --accent-color: #00b4d8;
+    --accent-color-rgb: 0, 180, 216;
+    --gold-glow: 0 0 20px rgba(0, 180, 216, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(0, 180, 216, 0.55);
+}
+body.light-theme .theme-blue {
+    --accent-color: #0077b6;
+    --accent-color-rgb: 0, 119, 182;
+}
+
+/* Theme Crimson (Congress IV) */
+.theme-crimson {
+    --accent-color: #ff3333;
+    --accent-color-rgb: 255, 51, 51;
+    --gold-glow: 0 0 20px rgba(255, 51, 51, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(255, 51, 51, 0.55);
+}
+body.light-theme .theme-crimson {
+    --accent-color: #cc0000;
+    --accent-color-rgb: 204, 0, 0;
+}
+
+/* Theme Orange (Congress V) */
+.theme-orange {
+    --accent-color: #f77f00;
+    --accent-color-rgb: 247, 127, 0;
+    --gold-glow: 0 0 20px rgba(247, 127, 0, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(247, 127, 0, 0.55);
+}
+body.light-theme .theme-orange {
+    --accent-color: #d66200;
+    --accent-color-rgb: 214, 98, 0;
+}
+
+/* Theme Teal (Congress VI) */
+.theme-teal {
+    --accent-color: #20b2aa;
+    --accent-color-rgb: 32, 178, 170;
+    --gold-glow: 0 0 20px rgba(32, 178, 170, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(32, 178, 170, 0.55);
+}
+body.light-theme .theme-teal {
+    --accent-color: #008b8b;
+    --accent-color-rgb: 0, 139, 139;
+}
+
+/* Theme Purple (Congress VII) */
+.theme-purple {
+    --accent-color: #a855f7;
+    --accent-color-rgb: 168, 85, 247;
+    --gold-glow: 0 0 20px rgba(168, 85, 247, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(168, 85, 247, 0.55);
+}
+body.light-theme .theme-purple {
+    --accent-color: #7e22ce;
+    --accent-color-rgb: 126, 34, 206;
+}
+
+/* Theme Indigo (Congress VIII) */
+.theme-indigo {
+    --accent-color: #6366f1;
+    --accent-color-rgb: 99, 102, 241;
+    --gold-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(99, 102, 241, 0.55);
+}
+body.light-theme .theme-indigo {
+    --accent-color: #4338ca;
+    --accent-color-rgb: 67, 56, 202;
+}
+
+/* Theme Cyan (Congress IX) */
+.theme-cyan {
+    --accent-color: #06b6d4;
+    --accent-color-rgb: 6, 182, 212;
+    --gold-glow: 0 0 20px rgba(6, 182, 212, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(6, 182, 212, 0.55);
+}
+body.light-theme .theme-cyan {
+    --accent-color: #0e7490;
+    --accent-color-rgb: 14, 116, 144;
+}
+
+/* Theme Violet (Congress XI) */
+.theme-violet {
+    --accent-color: #8b5cf6;
+    --accent-color-rgb: 139, 92, 246;
+    --gold-glow: 0 0 20px rgba(139, 92, 246, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(139, 92, 246, 0.55);
+}
+body.light-theme .theme-violet {
+    --accent-color: #6d28d9;
+    --accent-color-rgb: 109, 40, 217;
+}
+
+/* Theme Red (Congress XII) */
+.theme-red {
+    --accent-color: #ef4444;
+    --accent-color-rgb: 239, 68, 68;
+    --gold-glow: 0 0 20px rgba(239, 68, 68, 0.3);
+    --gold-glow-hover: 0 0 35px rgba(239, 68, 68, 0.55);
+}
+body.light-theme .theme-red {
+    --accent-color: #b91c1c;
+    --accent-color-rgb: 185, 28, 28;
+}
+
+
+/* Scroll Progress Bar for Detailed Overlay */
+.detail-scroll-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--flag-red), var(--accent-color));
+    width: 0%;
+    z-index: 1200;
+    transition: width 0.1s ease;
+}
+
+/* Hover glow adjustments for homepage cards */
+.congress-card {
+    transition: var(--transition-smooth);
+}
+
+.congress-card:hover {
+    border-color: var(--accent-color);
+}
+
+
+/* --- SHORTHAND-STYLE SCROLLMATION SECTION --- */
+.shorthand-scrollmation-section {
+    position: relative;
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.scrollmation-background-wrapper {
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    height: 50vh;
+    z-index: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-color);
+}
+
+.scrollmation-background {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.scrollmation-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scrollmation-bg-img.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.scrollmation-dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.scrollmation-text-layer {
+    position: relative;
+    z-index: 10;
+    margin-top: -50vh;
+    pointer-events: none;
+}
+
+.scrollmation-step {
+    height: 50vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 20px 30px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.scrollmation-text-card {
+    background: rgba(15, 15, 20, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 24px;
+    color: #fff;
+    pointer-events: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 650px;
+    width: 100%;
+    box-sizing: border-box;
+    transform: translateY(0);
+    transition: var(--transition-smooth);
+}
+
+body.light-theme .scrollmation-text-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+}
+
+.scrollmation-card-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    color: #e0e0e0;
+}
+
+body.light-theme .scrollmation-card-text {
+    color: var(--text-secondary);
+}
+
+.scrollmation-card-caption {
+    display: block;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 8px;
+}
+
+body.light-theme .scrollmation-card-caption {
+    color: var(--text-muted);
+}
+
+/* Dropcap Style like Báo Nhân Dân Shorthand */
+}
+
+/* --------------------------------------------------
+   APPLE IPHONE 17 PRO DESIGN SYSTEM (CONGRESS II)
+   -------------------------------------------------- */
+
+/* Apply dark-base tokens when in theme-apple regardless of main light/dark theme for premium cinema feel */
+.detail-overlay.theme-apple {
+    --bg-primary: #070708;       /* Apple Matte Titanium Black */
+    --bg-secondary: #0c0c0e;     /* Deep Space Gray */
+    --text-primary: #f5f5f7;     /* Apple Premium Silver White */
+    --text-secondary: #86868b;   /* Muted Space Gray */
+    --accent-color: #ffd066;     /* Desert Titanium Gold */
+    --accent-color-rgb: 255, 208, 102;
+    --card-bg: rgba(22, 22, 23, 0.75);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-color-hover: rgba(255, 208, 102, 0.4);
+    --shadow-color: rgba(0, 0, 0, 0.8);
+    --flag-red: #be1e2d;
+    --overlay-bg: rgba(0, 0, 0, 0.98);
+}
+
+.detail-overlay.theme-apple .detail-container {
+    background-color: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Metallic gradient headings inspired by Apple titanium finishes */
+.detail-overlay.theme-apple .detail-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #f5f5f7 30%, #ffd066 70%, #d4af37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.detail-overlay.theme-apple .detail-roman {
+    background: linear-gradient(180deg, rgba(255, 208, 102, 0.25) 0%, rgba(255, 208, 102, 0) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+}
+
+.detail-overlay.theme-apple .detail-hero-overlay {
+    background: linear-gradient(to bottom, rgba(7, 7, 8, 0.1) 0%, rgba(7, 7, 8, 0.95) 100%);
+}
+
+/* Bento Spec Grid Layout */
+.detail-overlay.theme-apple .identity-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 30px 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.detail-overlay.theme-apple .card-header {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-overlay.theme-apple .identity-list li {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-fast);
+}
+
+.detail-overlay.theme-apple .identity-list li:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 208, 102, 0.25);
+    transform: scale(1.01);
+}
+
+.detail-overlay.theme-apple .list-label {
+    color: var(--text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.detail-overlay.theme-apple .list-value {
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Premium Content Blocks (Bento Style) */
+.detail-overlay.theme-apple .content-block {
+    background: rgba(22, 22, 23, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    transition: var(--transition-smooth);
+}
+
+.detail-overlay.theme-apple .content-block:hover {
+    border-color: rgba(255, 208, 102, 0.2);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.detail-overlay.theme-apple .block-title {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--accent-color);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.detail-overlay.theme-apple .block-paragraph {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #e8e8ed;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+/* Shorthand Scrollmation in Apple Style */
+.detail-overlay.theme-apple .scrollmation-text-card {
+    background: rgba(22, 22, 23, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.detail-overlay.theme-apple .scrollmation-card-title {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #ffd066 30%, #d4af37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.detail-overlay.theme-apple .scrollmation-card-text {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #d2d2d7;
+}
+
+/* Gallery Photo Cards */
+.detail-overlay.theme-apple .magazine-gallery-card {
+    background: rgba(22, 22, 23, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.detail-overlay.theme-apple .magazine-gallery-card:hover {
+    transform: scale(1.02);
+    border-color: rgba(255, 208, 102, 0.3);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.detail-overlay.theme-apple .gallery-card-caption {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+}
+
+/* --------------------------------------------------
+   APPLE IPHONE AIR DESIGN SYSTEM (CONGRESS III)
+   -------------------------------------------------- */
+
+/* Apply soft light-base tokens regardless of global theme for the ultimate clean, airy feel */
+.detail-overlay.theme-air {
+    --bg-primary: #f5f8fc;       /* Clean Air Soft Blue-White */
+    --bg-secondary: #ffffff;     /* Pure weightless white */
+    --text-primary: #1d1d1f;     /* Apple Premium Charcoal Black */
+    --text-secondary: #6e6e73;   /* Soft slate gray */
+    --accent-color: #0071e3;     /* Sky Blue Accent */
+    --accent-color-rgb: 0, 113, 227;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(0, 113, 227, 0.08);
+    --border-color-hover: rgba(0, 113, 227, 0.3);
+    --shadow-color: rgba(0, 113, 227, 0.04);
+    --flag-red: #0071e3;
+    --overlay-bg: rgba(245, 248, 252, 0.98);
+}
+
+.detail-overlay.theme-air .detail-container {
+    background-color: var(--bg-primary);
+    background: linear-gradient(135deg, #f0f4fa 0%, #ffffff 100%);
+    border: 1px solid rgba(0, 113, 227, 0.05);
+}
+
+/* Beautiful sky-blue to teal metallic gradient inspired by iPad Air finishes */
+.detail-overlay.theme-air .detail-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    background: linear-gradient(135deg, #0071e3 0%, #40b0df 50%, #68dec2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.detail-overlay.theme-air .detail-roman {
+    background: linear-gradient(180deg, rgba(0, 113, 227, 0.15) 0%, rgba(0, 113, 227, 0) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+}
+
+.detail-overlay.theme-air .detail-hero-overlay {
+    background: linear-gradient(to bottom, rgba(245, 248, 252, 0.1) 0%, rgba(245, 248, 252, 0.95) 100%);
+}
+
+/* Bento Spec Grid Layout for Apple Air */
+.detail-overlay.theme-air .identity-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 30px 24px;
+    box-shadow: 0 15px 40px rgba(0, 113, 227, 0.04), inset 0 1px 0 rgba(255,255,255,0.6);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.detail-overlay.theme-air .card-header {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    border-bottom: 1px solid rgba(0, 113, 227, 0.05);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-overlay.theme-air .identity-list li {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 113, 227, 0.03);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.detail-overlay.theme-air .identity-list li:hover {
+    background: #ffffff;
+    border-color: rgba(0, 113, 227, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 113, 227, 0.08);
+}
+
+.detail-overlay.theme-air .list-label {
+    color: var(--text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.detail-overlay.theme-air .list-value {
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Premium Content Blocks (Bento Style) */
+.detail-overlay.theme-air .content-block {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 113, 227, 0.03), inset 0 1px 0 rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px);
+    transition: var(--transition-smooth);
+}
+
+.detail-overlay.theme-air .content-block:hover {
+    border-color: rgba(0, 113, 227, 0.2);
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 45px rgba(0, 113, 227, 0.08);
+}
+
+.detail-overlay.theme-air .block-title {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--accent-color);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.detail-overlay.theme-air .block-paragraph {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #333336;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+/* Shorthand Scrollmation in Apple Style */
+.detail-overlay.theme-air .scrollmation-text-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 113, 227, 0.08);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 30px 60px rgba(0, 113, 227, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.detail-overlay.theme-air .scrollmation-card-title {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #0071e3 0%, #40b0df 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.detail-overlay.theme-air .scrollmation-card-text {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #48484a;
+}
+
+/* Gallery Photo Cards */
+.detail-overlay.theme-air .magazine-gallery-card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0, 113, 227, 0.03);
+    transition: var(--transition-smooth);
+}
+
+.detail-overlay.theme-air .magazine-gallery-card:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    border-color: rgba(0, 113, 227, 0.2);
+    box-shadow: 0 15px 45px rgba(0, 113, 227, 0.08);
+}
+
+.detail-overlay.theme-air .gallery-card-caption {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* Custom Apple Speeches Title */
+.detail-overlay.theme-air .core-issues-container .block-title {
+    background: linear-gradient(135deg, #0071e3 0%, #40b0df 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --------------------------------------------------
+   APPLE IPHONE 17 DESIGN SYSTEM (CONGRESS I)
+   Vibrant, color-infused glass, energetic glows
+   -------------------------------------------------- */
+
+.detail-overlay.theme-iphone17 {
+    --bg-primary: #000000;
+    --bg-secondary: #111111;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1a6;
+    --accent-color: #ff2a6d; /* Vibrant Pink/Red */
+    --accent-color-rgb: 255, 42, 109;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-color-hover: rgba(255, 42, 109, 0.6);
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+}
+
+.detail-overlay.theme-iphone17 .detail-container {
+    background-color: var(--bg-primary);
+    background: radial-gradient(circle at 15% 50%, rgba(255, 42, 109, 0.15), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(5, 213, 255, 0.15), transparent 40%);
+}
+
+.detail-overlay.theme-iphone17 .detail-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #05d5ff 0%, #553c9a 40%, #ff2a6d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.detail-overlay.theme-iphone17 .detail-roman {
+    background: linear-gradient(180deg, rgba(5, 213, 255, 0.25) 0%, rgba(255, 42, 109, 0) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+}
+
+.detail-overlay.theme-iphone17 .identity-card,
+.detail-overlay.theme-iphone17 .content-block,
+.detail-overlay.theme-iphone17 .magazine-gallery-card {
+    background: rgba(30, 30, 32, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.detail-overlay.theme-iphone17 .identity-card:hover,
+.detail-overlay.theme-iphone17 .content-block:hover,
+.detail-overlay.theme-iphone17 .magazine-gallery-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 30px 60px rgba(255, 42, 109, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Color infused Scrollmation Cards */
+.detail-overlay.theme-iphone17 .scrollmation-text-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    padding: 35px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(50px) saturate(200%);
+    -webkit-backdrop-filter: blur(50px) saturate(200%);
+    position: relative;
+    overflow: hidden;
+}
+
+.detail-overlay.theme-iphone17 .scrollmation-text-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(255, 42, 109, 0.2) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.detail-overlay.theme-iphone17 .scrollmation-step:hover .scrollmation-text-card::before {
+    opacity: 1;
+}
+
+.detail-overlay.theme-iphone17 .scrollmation-card-title {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #05d5ff 0%, #ff2a6d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+}
+
+.detail-overlay.theme-iphone17 .scrollmation-card-text {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #f5f5f7;
+}
+
+.detail-overlay.theme-iphone17 .card-header,
+.detail-overlay.theme-iphone17 .block-title {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.detail-overlay.theme-iphone17 .core-issues-container .block-title {
+    background: linear-gradient(135deg, #05d5ff 0%, #ff2a6d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.detail-overlay.theme-iphone17 .block-paragraph {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #e8e8ed;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.detail-overlay.theme-iphone17 .identity-list li {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-fast);
+}
+
+.detail-overlay.theme-iphone17 .identity-list li:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 42, 109, 0.3);
+    transform: scale(1.01);
+}
+
+.detail-overlay.theme-iphone17 .list-label {
+    color: var(--text-secondary);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.detail-overlay.theme-iphone17 .list-value {
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.detail-overlay.theme-iphone17 .gallery-card-caption {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+/* =========================================================
+   APPLE WATCH SERIES 11 SCROLLMATION ANIMATIONS
+   ========================================================= */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.reveal-stagger-1 { transition-delay: 0.1s; }
+.reveal-stagger-2 { transition-delay: 0.2s; }
+.reveal-stagger-3 { transition-delay: 0.3s; }
+.reveal-stagger-4 { transition-delay: 0.4s; }
+
+/* Enhanced Hero Section Typography */
+.hero-main-title span:first-child {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.5px;
+}
+.hero-description {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+/* =========================================================
+   NHAN DAN E-MAGAZINE STYLE (SHORTHAND) FOR CONGRESS II
+   ========================================================= */
+
+.nhandan-scrollmation-section {
+    position: relative;
+    width: 100%;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.nhandan-scrollmation-section .scrollmation-background-wrapper {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.nhandan-scrollmation-section .scrollmation-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out, transform 1.5s ease-out;
+    transform: scale(1.05); /* Slight zoom out effect */
+}
+
+.nhandan-scrollmation-section .scrollmation-bg-img.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.nhandan-scrollmation-section .scrollmation-dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+    z-index: 2;
+}
+
+.nhandan-scrollmation-section .scrollmation-text-layer {
+    position: relative;
+    z-index: 3;
+    padding: 0 5%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.nhandan-scrollmation-section .scrollmation-step {
+    min-height: 110vh; /* Extremely tall to force scrolling */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Align to the right like Nhan Dan sidebar */
+    padding: 10vh 0;
+}
+
+.nhandan-scrollmation-section .scrollmation-step:first-child {
+    min-height: 80vh;
+}
+
+.nhandan-scrollmation-section .scrollmation-step:last-child {
+    min-height: 130vh;
+}
+
+.nhandan-scrollmation-section .scrollmation-step.align-left {
+    justify-content: flex-start;
+}
+
+.nhandan-scrollmation-section .scrollmation-step.align-center {
+    justify-content: center;
+}
+
+.nhandan-scrollmation-section .scrollmation-text-card {
+    background: rgba(15, 15, 15, 0.85); /* Deep dark glass */
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 45px 40px;
+    max-width: 450px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transform: translateY(50px);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.nhandan-scrollmation-section .scrollmation-step.in-view .scrollmation-text-card {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.nhandan-scrollmation-section .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.nhandan-scrollmation-section .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: #e5e5e5;
+    line-height: 1.8;
+}
+
+/* Nhan Dan Style Drop Cap for the Context Block */
+.nhandan-dropcap {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--text-primary);
+}
+
+.nhandan-dropcap::first-letter {
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    line-height: 0.8;
+    float: left;
+    margin-right: 12px;
+    margin-top: 5px;
+    color: var(--flag-red);
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================================
+   NHAN DAN SPLIT-SCREEN LAYOUT (CONGRESS IV)
+   ========================================================================== */
+.nhandan-split-section {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    background-color: #000;
+}
+
+.nhandan-split-media {
+    width: 50%;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.nhandan-split-text {
+    width: 50%;
+    position: relative;
+    padding: 10vh 5%;
+    z-index: 2;
+}
+
+.nhandan-split-media .scrollmation-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.nhandan-split-media .scrollmation-bg-img.active {
+    opacity: 1;
+}
+
+.nhandan-split-step {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 10vh;
+}
+
+.nhandan-split-card {
+    background: transparent;
+    padding: 2rem 0;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 2rem;
+}
+
+.nhandan-split-card .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.nhandan-split-card .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .nhandan-split-section {
+        flex-direction: column;
+    }
+    .nhandan-split-media {
+        width: 100%;
+        height: 50vh;
+        z-index: 1;
+    }
+    .nhandan-split-text {
+        width: 100%;
+        padding: 5vh 20px;
+        z-index: 2;
+        background: linear-gradient(to bottom, transparent, #000 5%);
+    }
+    .nhandan-split-step {
+        min-height: 60vh;
+    }
+    .nhandan-split-card {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        border-left: none;
+        border-top: 4px solid var(--accent-color);
+        padding: 2rem;
+    }
+}
+
+/* ==========================================================================
+   NHAN DAN PARALLAX LAYOUT (CONGRESS VI)
+   ========================================================================== */
+.nhandan-parallax-section {
+    position: relative;
+    width: 100%;
+}
+
+.parallax-step {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.parallax-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Lớp phủ mờ giúp chữ nổi bật */
+    z-index: 1;
+}
+
+.parallax-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 16px;
+    padding: 3rem 4rem;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform: translateY(60px);
+    opacity: 0;
+    transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.parallax-step.in-view .parallax-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.parallax-content .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.parallax-content .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .parallax-step {
+        background-attachment: scroll; /* iOS Safari fallback */
+        min-height: 80vh;
+        padding: 1rem;
+    }
+    .parallax-content {
+        padding: 2rem;
+    }
+    .parallax-content .scrollmation-card-title {
+        font-size: 1.8rem;
+    }
+    .parallax-content .scrollmation-card-text {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==========================================================================
+   NHAN DAN BOTTOM-ALIGNED LAYOUT (CONGRESS VII)
+   ========================================================================== */
+.nhandan-scrollmation-section .scrollmation-step.align-bottom {
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8vh;
+}
+
+.nhandan-scrollmation-section .scrollmation-step.align-bottom .scrollmation-text-card {
+    max-width: 90%;
+    width: 900px;
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(5, 5, 5, 0.95) 100%);
+    border-top: 4px solid var(--flag-red);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 40px 50px;
+    transform: translateY(30px);
+}
+
+.nhandan-scrollmation-section .scrollmation-step.in-view.align-bottom .scrollmation-text-card {
+    transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+    .nhandan-scrollmation-section .scrollmation-step.align-bottom .scrollmation-text-card {
+        max-width: 95%;
+        padding: 25px 20px;
+    }
+}
+
+/* ==========================================================================
+   NHAN DAN STACKING CARDS LAYOUT (CONGRESS VIII)
+   ========================================================================== */
+.nhandan-stacking-section {
+    position: relative;
+    width: 100%;
+}
+
+.nhandan-stacking-section .stacking-step {
+    position: sticky;
+    top: 25vh; /* Ghim lại ở 1/4 màn hình từ trên xuống */
+    display: flex;
+    justify-content: center;
+    margin-bottom: 70vh; /* Khoảng cách để người dùng cuộn trước khi thẻ tiếp theo đè lên */
+}
+
+/* Đảm bảo thẻ cuối cùng có đủ khoảng cuộn bên dưới trước khi qua phần khác */
+.nhandan-stacking-section .stacking-step:last-child {
+    margin-bottom: 30vh;
+}
+
+.nhandan-stacking-section .stacking-card {
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 3rem 4rem;
+    max-width: 700px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.7); /* Đổ bóng lên trên để tách lớp */
+    border-top: 5px solid var(--accent-color);
+}
+
+.nhandan-stacking-section .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.nhandan-stacking-section .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .nhandan-stacking-section .stacking-step {
+        top: 15vh;
+        margin-bottom: 80vh;
+    }
+    .nhandan-stacking-section .stacking-card {
+        padding: 2rem;
+        max-width: 90%;
+    }
+}
+
+/* ==========================================================================
+   NHAN DAN TRANSPARENT TYPOGRAPHY (CONGRESS IX)
+   ========================================================================== */
+.nhandan-transparent-section .scrollmation-dark-overlay {
+    background: rgba(0, 0, 0, 0.7); /* Nền tối hơn để chữ nổi bật */
+}
+
+.nhandan-transparent-section .transparent-step {
+    min-height: 130vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10vh 0;
+}
+
+.nhandan-transparent-section .transparent-card {
+    text-align: center;
+    padding: 2rem 4rem;
+    max-width: 900px;
+    transform: scale(0.85);
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nhandan-transparent-section .transparent-step.in-view .transparent-card {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.nhandan-transparent-section .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    text-shadow: 0 10px 40px rgba(0,0,0,0.9);
+}
+
+.nhandan-transparent-section .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 1);
+    line-height: 1.9;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.8);
+}
+
+@media (max-width: 900px) {
+    .nhandan-transparent-section .transparent-card {
+        padding: 2rem;
+    }
+    .nhandan-transparent-section .scrollmation-card-title {
+        font-size: 2.5rem;
+    }
+    .nhandan-transparent-section .scrollmation-card-text {
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================================================================
+   NHAN DAN GLASS SIDEBAR (CONGRESS X)
+   ========================================================================== */
+.nhandan-sidebar-section .scrollmation-bg-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1;
+}
+
+.nhandan-sidebar-section .scrollmation-text-layer {
+    position: relative;
+    z-index: 2;
+    margin-top: -100vh; /* Trùng khớp với vị trí bắt đầu ảnh nền */
+    width: 45%;
+    margin-left: 55%; /* Ép sang góc phải */
+    background: rgba(15, 15, 15, 0.5); /* Nền tối mờ */
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: -15px 0 50px rgba(0,0,0,0.6);
+    padding: 50vh 0; /* Khoảng đệm để cuộn mượt ở đầu và cuối cột */
+}
+
+.nhandan-sidebar-section .sidebar-step {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+}
+
+.nhandan-sidebar-section .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.nhandan-sidebar-section .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .nhandan-sidebar-section .scrollmation-text-layer {
+        width: 100%;
+        margin-left: 0;
+        background: rgba(10, 10, 10, 0.7);
+        border-left: none;
+        padding: 20vh 0;
+    }
+    .nhandan-sidebar-section .sidebar-step {
+        padding: 0 2rem;
+    }
+}
+
+/* ==========================================================================
+   NHAN DAN HORIZONTAL SCROLLMATION (CONGRESS XI)
+   ========================================================================== */
+.nhandan-horizontal-section {
+    position: relative;
+    width: 100%;
+    height: 400vh; /* Không gian ảo để hấp thụ thao tác cuộn chuột */
+}
+
+.nhandan-horizontal-section .horizontal-sticky-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden; /* Che đi phần hình ảnh tràn ngang */
+}
+
+.nhandan-horizontal-section .horizontal-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 300vw; /* Bề ngang chứa 3 slide (mỗi slide 100vw) */
+    display: flex;
+    will-change: transform;
+}
+
+.nhandan-horizontal-section .horizontal-slide {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.nhandan-horizontal-section .horizontal-slide img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.nhandan-horizontal-section .horizontal-dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.1) 60%);
+    z-index: 2;
+}
+
+.nhandan-horizontal-section .horizontal-card {
+    position: absolute;
+    bottom: 12vh;
+    left: 8vw;
+    width: 600px;
+    max-width: 85%;
+    z-index: 3;
+    padding: 3rem;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-left: 6px solid var(--accent-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.nhandan-horizontal-section .scrollmation-card-title {
+    font-family: var(--font-serif);
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+    line-height: 1.3;
+}
+
+.nhandan-horizontal-section .scrollmation-card-text {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .nhandan-horizontal-section .horizontal-card {
+        bottom: 8vh;
+        left: 5vw;
+        padding: 2rem;
+    }
+    .nhandan-horizontal-section .scrollmation-card-title {
+        font-size: 1.8rem;
+    }
+    .nhandan-horizontal-section .scrollmation-card-text {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==========================================================================
+   LIQUID GLASS (APPLE IOS STYLE FOR CONGRESS XII, XIII, XIV)
+   ========================================================================== */
+.ios-style-container {
+    width: 100%;
+    background-color: #050505; /* Sâu thẳm, cao cấp */
+    color: #fff;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* Block 1: Cover */
+.ios-style-cover {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+}
+
+.ios-style-cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+    z-index: 1;
+}
+
+.ios-style-cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 2rem;
+    animation: fadeInLiquid 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInLiquid {
+    0% { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(15px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.ios-kicker {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--gold-color);
+    letter-spacing: 4px;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.ios-title {
+    font-family: var(--font-serif);
+    font-size: 5.5rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.ios-subtitle {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 400;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Block 2: Intro */
+.ios-style-intro {
+    background-color: #050505;
+    padding: 150px 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+}
+
+.ios-intro-box {
+    max-width: 900px;
+    text-align: center;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ios-intro-box.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ios-intro-box.italic {
+    font-style: italic;
+    color: var(--gold-color);
+    font-weight: 300;
+}
+
+/* Block 3: Core Issues (Apple Bento Grid) */
+.ios-style-core {
+    background-color: #050505;
+    padding: 50px 2rem 150px;
+}
+
+.ios-section-title {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 80px;
+}
+
+.ios-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ios-bento-card {
+    /* Authentic Liquid Glass */
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: saturate(180%) blur(40px);
+    -webkit-backdrop-filter: saturate(180%) blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 32px;
+    padding: 40px;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), background 0.6s, box-shadow 0.6s, border-color 0.6s;
+    opacity: 0;
+    transform: translateY(40px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.ios-bento-card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ios-bento-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ios-card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.ios-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ios-bento-card:hover .ios-card-img {
+    transform: scale(1.05);
+}
+
+.ios-card-title {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+}
+
+.ios-card-desc {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .ios-title { font-size: 3.2rem; }
+    .ios-subtitle { font-size: 1.2rem; }
+    .ios-intro-box { font-size: 1.2rem; }
+    .ios-bento-grid { grid-template-columns: 1fr; }
+    .ios-bento-card { border-radius: 24px; padding: 30px; }
+}
+
+/* Tối ưu hóa màu chữ Infographic Tổng kết khoa học (đổi từ xám sang trắng sáng) */
+.tech-node-text,
+.tech-widget-label,
+.tech-core-node {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4) !important;
+    font-weight: 500 !important;
+}
+
+.tech-widget-val {
+    color: #ffffff !important;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6) !important;
+}
